@@ -1,12 +1,15 @@
 using {
     cuid,
     managed,
-    sap.common.CodeList
+    sap.common.CodeList,
+    Currency
 } from '@sap/cds/common';
+ 
 using {
     Amount,
     Rate,
-    Percent
+    Percent,
+    ExpenseType
 } from './type';
  
 namespace training.travel;
@@ -27,15 +30,16 @@ entity TripCostAssignments : cuid, managed {
     sharePercent : Percent;
 }
  
+@assert.unique.tripNumber: [tripNumber]
 entity Trips : cuid, managed {
     tripNumber         : Integer;
-    status             : Association to TripStatuses default 'D';
+    status             : Association to TripStatuses default 'D' @assert.target;
     employee           : Association to Employees;
     purpose            : String(200);
     startDate          : Date;
     endDate            : Date;
     isAbroad           : Boolean default false;
-    settlementCurrency : String(3) default 'PLN';
+    settlementCurrency : Currency;
     expenses           : Composition of many Expenses
                              on expenses.trip = $self;
     costAssignments    : Composition of many TripCostAssignments
@@ -51,8 +55,8 @@ entity Employees : cuid, managed {
 }
  
 entity Expenses : cuid, managed {
-    expenseDate  : Date;
-    expenseType  : String(20);
+    expenseDate  : Date                        @mandatory;
+    expenseType  : ExpenseType default 'Other' @assert.range;
     description  : String(120);
     amount       : Amount;
     currency     : String(3);
@@ -60,5 +64,4 @@ entity Expenses : cuid, managed {
     amountLocal  : Amount;
     trip         : Association to Trips;
 }
-
-
+ 
