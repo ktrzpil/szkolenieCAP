@@ -92,6 +92,16 @@
           "pattern": "Trips({key}):?query:",
           "name": "TripsObjectPage",
           "target": "TripsObjectPage"
+        },
+        {
+          "name": "Trips_expensesObjectPage",
+          "pattern": "Trips({key})/expenses({expensesKey}):?query:",
+          "target": "Trips_expensesObjectPage"
+        },
+        {
+          "name": "Trips_costAssignmentsObjectPage",
+          "pattern": "Trips({key})/costAssignments({costAssignmentsKey}):?query:",
+          "target": "Trips_costAssignmentsObjectPage"
         }
       ],
       "targets": {
@@ -127,7 +137,53 @@
           "options": {
             "settings": {
               "editableHeaderContent": false,
-              "contextPath": "/Trips"
+              "contextPath": "/Trips",
+              "navigation": {
+                "expenses": {
+                  "detail": {
+                    "route": "Trips_expensesObjectPage"
+                  }
+                },
+                "costAssignments": {
+                  "detail": {
+                    "route": "Trips_costAssignmentsObjectPage"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "expenses/@com.sap.vocabularies.UI.v1.LineItem#Expenses": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                },
+                "costAssignments/@com.sap.vocabularies.UI.v1.LineItem#CostAssignments": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Trips_expensesObjectPage": {
+          "type": "Component",
+          "id": "Trips_expensesObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/Trips/expenses"
+            }
+          }
+        },
+        "Trips_costAssignmentsObjectPage": {
+          "type": "Component",
+          "id": "Trips_costAssignmentsObjectPage",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "navigation": {},
+              "contextPath": "/Trips/costAssignments"
             }
           }
         }

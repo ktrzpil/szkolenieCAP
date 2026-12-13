@@ -12,6 +12,8 @@ annotate service.Trips with @(
                 $Type : 'UI.DataField',
                 Label : 'status_code',
                 Value : status_code,
+                Criticality : status.criticality,
+                CriticalityRepresentation : #WithIcon,
             },
             {
                 $Type : 'UI.DataField',
@@ -38,6 +40,11 @@ annotate service.Trips with @(
                 Label : 'settlementCurrency_code',
                 Value : settlementCurrency_code,
             },
+            {
+                $Type : 'UI.DataField',
+                Value : employee_ID,
+                Label : 'employee_ID',
+            },
         ],
     },
     UI.Facets : [
@@ -46,6 +53,24 @@ annotate service.Trips with @(
             ID : 'GeneratedFacet1',
             Label : 'General Information',
             Target : '@UI.FieldGroup#GeneratedGroup',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Expenses',
+            ID : 'Expenses',
+            Target : 'expenses/@UI.LineItem#Expenses',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Cost Assignments',
+            ID : 'CostAssignments',
+            Target : 'costAssignments/@UI.LineItem#CostAssignments',
+        },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Test grfiki',
+            ID : 'Testgrfiki',
+            Target : '@UI.FieldGroup#Testgrfiki',
         },
     ],
     UI.LineItem : [
@@ -75,31 +100,141 @@ annotate service.Trips with @(
             Value : endDate,
         },
     ],
+    UI.SelectionFields : [
+        isAbroad,
+    ],
+    UI.HeaderInfo : {
+        TypeImageUrl : 'sap-icon://flight',
+        TypeName : '',
+        TypeNamePlural : '',
+    },
+    UI.FieldGroup #Testgrfiki : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+        ],
+    },
+    UI.DataPoint #rating : {
+        $Type : 'UI.DataPointType',
+        Value : tripNumber,
+        Title : 'tripNumber',
+        TargetValue : 5,
+        Visualization : #Rating,
+    },
+    UI.HeaderFacets : [
+        {
+            $Type : 'UI.ReferenceFacet',
+            ID : 'tripNumber',
+            Target : '@UI.DataPoint#rating',
+        },
+    ],
 );
 
 annotate service.Trips with {
-    employee @Common.ValueList : {
-        $Type : 'Common.ValueListType',
-        CollectionPath : 'Employees',
-        Parameters : [
-            {
-                $Type : 'Common.ValueListParameterInOut',
-                LocalDataProperty : employee_ID,
-                ValueListProperty : 'ID',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'employeeNumber',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'name',
-            },
-            {
-                $Type : 'Common.ValueListParameterDisplayOnly',
-                ValueListProperty : 'email',
-            },
-        ],
-    }
+    employee @(
+        Common.ValueList : {
+            $Type : 'Common.ValueListType',
+            CollectionPath : 'Employees',
+            Parameters : [
+                {
+                    $Type : 'Common.ValueListParameterInOut',
+                    LocalDataProperty : employee_ID,
+                    ValueListProperty : 'ID',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'employeeNumber',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'name',
+                },
+                {
+                    $Type : 'Common.ValueListParameterDisplayOnly',
+                    ValueListProperty : 'email',
+                },
+            ],
+        },
+        Common.ValueListWithFixedValues : true,
+        Common.Text : employee.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
+};
+
+annotate service.Trips with {
+    isAbroad @Common.Label : '{i18n>Isabroad}'
+};
+
+annotate service.Expenses with @(
+    UI.LineItem #Expenses : [
+        {
+            $Type : 'UI.DataField',
+            Value : amount,
+            Label : 'amount',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : amountLocal,
+            Label : 'amountLocal',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : description,
+            Label : 'description',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : expenseDate,
+            Label : 'expenseDate',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : ID,
+            Label : 'ID',
+        },
+    ]
+);
+
+annotate service.TripCostAssignments with @(
+    UI.LineItem #CostAssignments : [
+        {
+            $Type : 'UI.DataField',
+            Value : costCenter_ID,
+            Label : 'costCenter_ID',
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : createdBy,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : modifiedBy,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : trip_ID,
+            Label : 'trip_ID',
+        },
+    ]
+);
+
+annotate service.TripCostAssignments with {
+    trip @Common.FieldControl : #ReadOnly
+};
+
+annotate service.Employees with {
+    ID @(
+        Common.Text : name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+)};
+
+annotate service.Trips with {
+    settlementCurrency @Common.ValueListWithFixedValues : true
+};
+
+annotate service.Trips with {
+    status @(
+        Common.Text : status.name,
+        Common.Text.@UI.TextArrangement : #TextOnly,
+    )
 };
 
