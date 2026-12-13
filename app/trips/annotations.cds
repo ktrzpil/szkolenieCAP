@@ -72,6 +72,12 @@ annotate service.Trips with @(
             ID : 'Testgrfiki',
             Target : '@UI.FieldGroup#Testgrfiki',
         },
+        {
+            $Type : 'UI.ReferenceFacet',
+            Label : 'Attachments',
+            ID : 'Attachemnts',
+            Target : '@UI.FieldGroup#Attachemnts',
+        },
     ],
     UI.LineItem : [
         {
@@ -157,6 +163,16 @@ annotate service.Trips with @(
             Label : 'Status Update',
         },
     ],
+    UI.FieldGroup #Attachemnts : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+            {
+                $Type : 'UI.DataField',
+                Value : receipt,
+                Label : 'receipt',
+            },
+        ],
+    },
 );
 
 annotate service.Trips with {
@@ -203,8 +219,7 @@ annotate service.Expenses with @(
         },
         {
             $Type : 'UI.DataField',
-            Value : amountLocal,
-            Label : 'amountLocal',
+            Value : currency_code,
         },
         {
             $Type : 'UI.DataField',
@@ -213,15 +228,36 @@ annotate service.Expenses with @(
         },
         {
             $Type : 'UI.DataField',
-            Value : expenseDate,
+            Value : trip.expenses.expenseDate,
             Label : 'expenseDate',
         },
         {
             $Type : 'UI.DataField',
-            Value : ID,
-            Label : 'ID',
+            Value : trip.expenses.expenseType,
+            Label : 'expenseType',
         },
-    ]
+        {
+            $Type : 'UI.DataField',
+            Value : trip.expenses.modifiedAt,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : trip.expenses.modifiedBy,
+        },
+        {
+            $Type : 'UI.DataField',
+            Value : attachment,
+            Label : 'attachment',
+        },
+    ],
+    UI.Facets : [
+        
+    ],
+    UI.FieldGroup #Attachment : {
+        $Type : 'UI.FieldGroupType',
+        Data : [
+        ],
+    },
 );
 
 annotate service.TripCostAssignments with @(

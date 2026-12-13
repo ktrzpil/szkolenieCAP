@@ -12,7 +12,7 @@ service TravelService {
             action reject(in: $self);
         };
  
-    @readonly
+    //@readonly
     entity Expenses            as projection on db.Expenses;
  
     @readonly
