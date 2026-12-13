@@ -83,6 +83,7 @@ annotate service.Trips with @(
             $Type : 'UI.DataField',
             Label : 'status_code',
             Value : status_code,
+            Criticality : status.criticality,
         },
         {
             $Type : 'UI.DataField',
@@ -98,6 +99,11 @@ annotate service.Trips with @(
             $Type : 'UI.DataField',
             Label : 'endDate',
             Value : endDate,
+        },
+        {
+            $Type : 'UI.DataFieldForAction',
+            Action : 'TravelService.EntityContainer/settleApproved',
+            Label : 'settleApproved',
         },
     ],
     UI.SelectionFields : [
@@ -125,6 +131,30 @@ annotate service.Trips with @(
             $Type : 'UI.ReferenceFacet',
             ID : 'tripNumber',
             Target : '@UI.DataPoint#rating',
+        },
+    ],
+    UI.Identification : [
+        {
+            $Type : 'UI.DataFieldForActionGroup',
+            Actions : [
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.approve',
+                    Label : '{i18n>Approve}',
+                },
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.reject',
+                    Label : '{i18n>Reject}',
+                },
+                {
+                    $Type : 'UI.DataFieldForAction',
+                    Action : 'TravelService.submit',
+                    Label : '{i18n>Submit}',
+                },
+            ],
+            ID : 'StatusUpdate',
+            Label : 'Status Update',
         },
     ],
 );
